@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Loterias PRO</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+
+<!-- Chart -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- PDF (CORRIGIDO) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎯 Loterias PRO</h1>
+
+<div class="seletor">
+<button onclick="mudarLoteria('megasena',6,60)">Mega-Sena</button>
+<button onclick="mudarLoteria('lotofacil',15,25)">Lotofácil</button>
+</div>
+
+<div id="inputs"></div>
+
+<div class="botoes">
+<button onclick="gerarInteligente()">🎲 Gerar</button>
+<button onclick="IA()">🤖 IA</button>
+<button onclick="numerosQuentes()">🔥 Quentes</button>
+<button onclick="conferenciaPremium()">🏆 Conferir</button>
+<button onclick="exportar()">📤 TXT</button>
+<button onclick="exportarPDF()">📄 PDF</button>
+<button onclick="compartilharWhats()">📱 WhatsApp</button>
+</div>
+
+<div id="resultado"></div>
+
+<canvas id="grafico"></canvas>
+
+<div id="historico"></div>
+
+</div>
+
+<script src="script.js"></script>
+
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>
